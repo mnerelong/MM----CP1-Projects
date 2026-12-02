@@ -4,6 +4,7 @@ import turtle as t
 import random as r
 
 def screenSetup():
+    """Makes the maze..."""
     t.speed(0)
     t.teleport(-360, 360)
     t.color('white')
@@ -45,9 +46,6 @@ def screenSetup():
                 t.forward(60)
         t.teleport(t.xcor() + 60, 360)
 
-def carvePath():
-    
-    return
 
 screenSetup()
 t.exitonclick()
