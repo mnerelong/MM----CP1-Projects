@@ -2,12 +2,8 @@
 
 # ------->>> ALT+Z HIGHLY RECCOMENDED <<<-------
 
-# - - - - - - - - - - - functions <~
+# - - - - - - - - - - - Information <~
 
-def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=ability_stats, opp_stats=enemy_stats):
-    """The player's turn for combat."""
-    # >>>>>>> YOU ARE HERE!! <<<<<<<
-    
 player_stats = {
     "Health": 100,
     "Intelligence": 10,
@@ -50,7 +46,7 @@ place_travel = {
 place_list = list(place_travel.keys()) # easier access to the keys IMO
 player_location = place_list[0]
 
-descriptions = ["You're in the girls room.The room is dark and moist with pipes running through the ceiling above you. Mirai sleeps on the bed and you're set up on the floor. ", "You're in the basement, the boy's room. You can tell that a bunch of teenagers occupy this room. The air carries the harsh stench of feet.", "Cohen's dining room has a very long dining table, enough to fit the entire friend group and everybody who's no longer actively with you. The size of the table makes you uncomfortable.", "Cohen's backyard is very nicely set up. There are flowers that you didn't know could live here thriving in his garden. You can really tell that his dad is a landscaper.", "Cohen's living room is full of… things… They're cool things, but you can't really describe them. There's a large television in front of you, not currently on.", "You're on The Deck. You can hear a familiar song playing from the Block Party.", "At the Parking Garage, you've said something embarrassing and none of your team is reassuring you about it. The moon is just barely rising over the mountains, and you're filled with determination", "You don't like the name of this establishment, but you and your friends have gotten a plethora of garlic twist coupons for it. You, however, are not interested in the garlic twists, but the delicious margherita pizza. You take several pizzas and hide them under your shirt.", "You hear kids screaming and crying out here, and right next to each other are a huge swimming pool with murky water and a towering foam machine that rains unknown foamy substances.", "In the center of the road is a large cannon-like thing that says 'CANDY' in a scary font on the side. You really hope that it isn't loaded with jolly ranchers or tootsiepops.", "People without kids are crowding around the food tables out here. There are those who are bringing food out to the tables, those who are taking food from the table, and somebody telling people that they can't eat the food"]
+descriptions = ["You're in the girls room. The room is dark and moist with pipes running through the ceiling above you. Mirai sleeps on the bed and you're set up on the floor. ", "You're in the basement, the boy's room. You can tell that a bunch of teenagers occupy this room. The air carries the harsh stench of feet.", "Cohen's dining room has a very long dining table, enough to fit the entire friend group and everybody who's no longer actively with you. The size of the table makes you uncomfortable.", "Cohen's backyard is very nicely set up. There are flowers that you didn't know could live here thriving in his garden. You can really tell that his dad is a landscaper.", "Cohen's living room is full of… things… They're cool things, but you can't really describe them. There's a large television in front of you, not currently on.", "You're on The Deck. You can hear a familiar song playing from the Block Party.", "At the Parking Garage, you've said something embarrassing and none of your team is reassuring you about it. The moon is just barely rising over the mountains, and you're filled with determination", "You don't like the name of this establishment, but you and your friends have gotten a plethora of garlic twist coupons for it. You, however, are not interested in the garlic twists, but the delicious margherita pizza. You take several pizzas and hide them under your shirt.", "You hear kids screaming and crying out here, and right next to each other are a huge swimming pool with murky water and a towering foam machine that rains unknown foamy substances.", "In the center of the road is a large cannon-like thing that says 'CANDY' in a scary font on the side. You really hope that it isn't loaded with jolly ranchers or tootsiepops.", "People without kids are crowding around the food tables out here. There are those who are bringing food out to the tables, those who are taking food from the table, and somebody telling people that they can't eat the food"]
 
 interactables = {
     "Talk to Mirai": "Have you gone out yet? They have cake! Or something.",
@@ -77,3 +73,94 @@ events = {
     "Hsiao": False,
     "Fin.": False
 }
+
+# - - - - - - - - - - - Functions <~
+#   functions are down here because I don't want to type in every single parameter every single time i call them...
+def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=ability_stats, opp_stats=enemy_stats):
+    """The player's turn for combat."""
+    item_choice = 0
+    while True:
+        print(f"{opponent} Health: {opp_stats[opponent][0]}")
+        print(f"Your Healh: {u_stats["Health"]}\n")
+        while True:
+            try:
+                print("What will you do:\n\t[1] Talk\n\t[2] Ability")
+                u_action = int(input("Pick: "))
+            except:
+                print("Not an option.\n")
+            else:
+                break
+
+        if u_action == 1: # Talk               
+                    # vvvvv I want it to break if the opponent's name is wrong...
+            opp_stats[opponent][0] -= u_stats["Intelligence"]
+            print(f"\nYou talked to {opponent}! You did {u_stats["Intelligence"]} damage!\n{opponent} health: {opp_stats[opponent][0]}\n")
+            return
+        
+        elif u_action == 2 and u_abilities: # Ability
+
+            print("What will you choose:")
+            for ability in u_abilities:
+                print(f"\t[{u_abilities.index(ability)}] {ability}")
+
+            while True:
+                try:
+                    item_choice = int(input("Here: "))
+                except:
+                    print("Not an option.")
+                else:
+                    break
+
+            u_stats["Health"] += a_stats[item_choice][0]
+            u_stats["Intelligence"] += a_stats[item_choice][1]
+            u_stats["Stealth"] += a_stats[item_choice][2]
+            u_stats["Sleep Deprivation"] += a_stats[item_choice][3]
+            opp_stats[opponent][0] += a_stats[item_choice][4]
+            opp_stats[opponent][1] += a_stats[item_choice][5]
+
+            if a_stats[item_choice][0]:
+                print("Something feels different about your Health...")
+            elif a_stats[item_choice][1]:
+                print("Something feels different about your Intelligence...")
+            elif a_stats[item_choice][2]:
+                print("Something feels different about your Stealth...")
+            elif a_stats[item_choice][3]:
+                print("Something feels different about your sleepiness...")
+            elif a_stats[item_choice][4]:
+                print(f"{item_choice} did {-1 * a_stats[item_choice][4]} damage to {opponent}!")
+                # >>> YOU'RE HERE <<<
+
+
+
+
+
+            if a_stats[item_choice][-1] == 0:
+                return
+            else:
+                a_stats[item_choice][-1] -= 1
+                if a_stats[item_choice][-1] == 0:
+                    a_stats[item_choice].pop()
+            return
+        elif not u_abilities:
+            print("\nYou actually don't have any abilities. Lock in!\n")
+            continue
+        else:
+            print("How did you get here?")
+            continue
+    return
+
+def enemy_turn(opponent, weapon, u_stats=player_stats, opp_stats=enemy_stats):
+    print(f"\n{opponent}'s turn!\n{opponent} did {opp_stats[opponent][1]} damage with {weapon}")
+    u_stats["Health"] -= opp_stats[opponent][1]
+    print(f"Your Health: {u_stats["Health"]}")
+    return
+    
+
+print("\nYou  wake up in a cold sweat. There's a faint light in front of you, but otherwise you find that the room you're in is hardly lit. You don't remember what happened.\n'Hey! You're awake!' you spin around to see the comforting face of Mirai. 'The Block Party is all set up now. There should be food out there! You should go get a plate, it's uh... it's edible, I guess.'")
+while True:
+    print(descriptions[place_list.index(player_location)])
+    print(f"\nWould you like to:\n\t[1] Move\n\t[2] {interact_keys[place_list.index(player_location)]}\n\t[3] Inventory")
+    action = input("Pick: ")
+    player_turn("Leo")
+    enemy_turn("Leo", "his indecision!")
+    break
