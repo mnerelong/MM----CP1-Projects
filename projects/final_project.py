@@ -55,11 +55,11 @@ interactables = {
     "Check Box of.... Something?": "Oh, it's the little paper explosives that Leo brought, although... they don't seem too little. Cohen's siblings seem to be eyeballing them.",
     "Talk to Leo & Isaac C.": '\tIsaac: "Do you want to watch Skinamarink?"\n\tLeo: "Nooo! Way too scary!"\n\tIsaac: "Do you want to watch... Ouija?"\n\tLeo: "No. Not scary enough."\n\tIsaac: "Mirai said we should watch Heathers-"\n\tLeo: "NO!!! They`re all CHOPPED!!',
     "Check on Cohen's Little Brother": "You don't know which one this is, but you hope he's not the one who lended you his room...",
-    "Look at the view.": "It's beautiful. Sleep deprivation set to 0.",
+    "Look at the view.": "It's beautiful. Health restored and sleep deprivation set to 0.",
     "Ponder Brody": "I thought you workd at Los Hermanos?",
     "Follow trail of hair...": "You follow the trail of hair, only to discover two familiar (and yet disturbingly unfamiliar) faces. Finley and Harrison from your middle school are out here shaving everybody's heads! They offer you $25 to get a buzzcut.",
     "Laser Man...": "He ignores you. It's not laser time yet!",
-    "Lost Kid": "Some kid who got lost. Apparently his friends left him for garlic twists while he was getting cotton candy."
+    "Talk to Lost Kid": "Some kid who got lost. Apparently his friends left him for garlic twists while he was getting cotton candy."
 }
 interact_keys = list(interactables.keys())
 
@@ -113,7 +113,7 @@ def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=a
                     print("Not an option.")
                 else:
                     break
-                item_choice = u_abilities[item_choice]
+            item_choice = u_abilities[item_choice]
             u_stats["Health"] += a_stats[item_choice][0]
             u_stats["Intelligence"] += a_stats[item_choice][1]
             u_stats["Stealth"] += a_stats[item_choice][2]
@@ -121,21 +121,15 @@ def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=a
             opp_stats[opponent][0] += a_stats[item_choice][4]
             opp_stats[opponent][1] += a_stats[item_choice][5]
 
-            if a_stats[item_choice][0]:
-                print("Something feels different about your Health...")
-            elif a_stats[item_choice][1]:
-                print("Something feels different about your Intelligence...")
-            elif a_stats[item_choice][2]:
-                print("Something feels different about your Stealth...")
-            elif a_stats[item_choice][3]:
-                print("Something feels different about your sleepiness...")
-            elif a_stats[item_choice][4]:
-                print(f"{item_choice} did {-1 * a_stats[item_choice][4]} damage to {opponent}!")
-                # >>> YOU'RE HERE <<<
-
-
-
-
+            for stat in a_stats[item_choice]:
+                if stat and a_stats[item_choice].index(stat) <= 3:
+                    print(f"Something feels different about your {list(u_stats.keys())[a_stats[item_choice].index(stat)]}")
+                elif a_stats[item_choice].index(stat) == 4:
+                    print(f"{item_choice} did {stat} damage to {opponent}!")
+                elif a_stats[item_choice].index(stat) > 4:
+                    break
+                else:
+                    continue
 
             if a_stats[item_choice][-1] == 0:
                 return
@@ -226,8 +220,11 @@ while True:
             continue
 
         elif interaction == "Check Box of.... Something?" and events["Heathers"]:
-            print("You take a couple of red snappers. They're fun to play with.")
-            abilities.append("Red Snappers")
+            if "Red Snappers" not in abilities:
+                print("You take a couple of red snappers. They're fun to play with.")
+                abilities.append("Red Snappers")
+            else:
+                print("You already have some.")
             continue
 
         elif interaction == "Talk to Leo & Isaac C." and not events["Heathers"]:
@@ -248,9 +245,8 @@ while True:
                 print("Victory! You got Leo to sit down and watch Heathers.\n\tIsaac C. joins your team!")
                 abilities.append("Isaac C. (limited attack)")
                 events["Heathers"] = True
-                interactables["Leo & Isaac C."] = "\tLeo: I'm sorry... We should have watched Skinamarink..."
+                interactables["Talk to Leo & Isaac C."] = "\tLeo: I'm sorry... We should have watched Skinamarink..."
                 input()
-    
                 continue
             else:
                 print("Defeat. Better luck next time.")
@@ -276,7 +272,37 @@ while True:
             if lose:
                 print("Victory! You've defeated Cohen's Little Brother.")
                 events["CLB"] = True
-                interactables["Cohen's Little Brother"] = "You don't know where he's gone."
+                interactables["Check on Cohen's Little Brother"] = "You don't know where he's gone."
+                interactables["Cohen's Laptop"] = "It seems like Cohen has gone off somewhere..."
+                input()
+                continue
+            else:
+                print("Defeat. Better luck next time.")
+                break
+        
+        elif interaction == "Look at the view.":
+            player_stats["Sleep Deprivation"] = 0
+            player_stats["Health"] = 100
+
+        elif interaction == "Follow trail of hair..." and not events["F&H"]:
+            print("You are confronted by Finley and Harrison!\n\tYou don't even recognize Harrison... or Finley, for that matter (he's missing a lot of hair).")
+            while enemy_stats["Finley & Harrison"][0]:
+                player_turn("Finley & Harrison")
+                if not enemy_stats["Finley & Harrison"][0]:
+                    break
+                input()
+                lose = enemy_turn("Finley & Harrison", "their wild hair cutting!")
+                input()
+                if not lose:
+                    print("You've failed! Failure!")
+                    break
+                else:
+                    continue
+            if lose:
+                print("Victory! You've shooed away your old pals.\n\tThey dropped a bunch of coupons for garlic twists at Fat Daddy's!")
+                events["F&H"] = True
+                interactables["Follow trail of hair..."] = "Knowing where this came from, you don't really want to be anywhere near it."
+                print(f"\tMirai: Yay! Free garlic twists! We should head over to Fat Daddy's sometime, huh? It's just through Cohen's backyard.")
                 input()
                 continue
             else:
