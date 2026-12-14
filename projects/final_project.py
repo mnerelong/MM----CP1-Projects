@@ -7,8 +7,8 @@
 player_stats = {
     "Health": 100,
     "Intelligence": 10,
-    "Stealth": 10,
-    "Sleep Deprivation": 0 # <----- I don't know how to run time in the background. add + ~2 at end of every turn instead.
+    "Stealth": 10, #      v sleep deprivation is -2 so that it is set to 0 on the first turn.
+    "Sleep Deprivation": -2 # <----- I don't know how to run time in the background. add + ~2 at end of every turn instead.
 }
 
 abilities = []
@@ -34,7 +34,7 @@ place_travel = {
     "Basement (Girls Room)": [1, 3],
     "Basement (Boys Room)": [0, 2, 3],
     "Cohen's Dining Room": [1, 3, 4, 5],
-    "Cohen's Backyard": [0, 1, 2, 6, 7],
+    "Cohen's Backyard": [0, 1, 2, 6, 7, 10],
     "Cohen's Living Room": [2, 5],
     "The Deck": [2, 4],
     "Parking Garage": [3],
@@ -46,18 +46,18 @@ place_travel = {
 place_list = list(place_travel.keys()) # easier access to the keys IMO
 player_location = place_list[0]
 
-descriptions = ["You're in the girls room. The room is dark and moist with pipes running through the ceiling above you. Mirai sleeps on the bed and you're set up on the floor. ", "You're in the basement, the boy's room. You can tell that a bunch of teenagers occupy this room. The air carries the harsh stench of feet.", "Cohen's dining room has a very long dining table, enough to fit the entire friend group and everybody who's no longer actively with you. The size of the table makes you uncomfortable.", "Cohen's backyard is very nicely set up. There are flowers that you didn't know could live here thriving in his garden. You can really tell that his dad is a landscaper.", "Cohen's living room is full of… things… They're cool things, but you can't really describe them. There's a large television in front of you, not currently on.", "You're on The Deck. You can hear a familiar song playing from the Block Party.", "At the Parking Garage, you've said something embarrassing and none of your team is reassuring you about it. The moon is just barely rising over the mountains, and you're filled with determination", "You don't like the name of this establishment, but you and your friends have gotten a plethora of garlic twist coupons for it. You, however, are not interested in the garlic twists, but the delicious margherita pizza. You take several pizzas and hide them under your shirt.", "You hear kids screaming and crying out here, and right next to each other are a huge swimming pool with murky water and a towering foam machine that rains unknown foamy substances.", "In the center of the road is a large cannon-like thing that says 'CANDY' in a scary font on the side. You really hope that it isn't loaded with jolly ranchers or tootsiepops.", "People without kids are crowding around the food tables out here. There are those who are bringing food out to the tables, those who are taking food from the table, and somebody telling people that they can't eat the food"]
+descriptions = ["You're in the girls room. The room is dark and humid with pipes running through the ceiling above you. Mirai sleeps on the bed and you're set up on the floor. ", "You're in the basement, the boy's room. You can tell that a bunch of teenagers occupy this room. The air carries the harsh stench of feet.", "Cohen's dining room has a very long dining table, enough to fit the entire friend group and everybody who's no longer actively with you. The size of the table makes you uncomfortable.", "Cohen's backyard is very nicely set up. There are flowers that you didn't know could live here thriving in his garden. You can really tell that his dad is a landscaper.", "Cohen's living room is full of… things… They're cool things, but you can't really describe them. There's a large television in front of you, not currently on.", "You're on The Deck. You can hear a familiar song playing from the Block Party.", "At the Parking Garage, you've said something embarrassing and none of your team is reassuring you about it. The moon is just barely rising over the mountains, and you're filled with determination", "You don't like the name of this establishment, but you and your friends have gotten a plethora of garlic twist coupons for it. You, however, are not interested in the garlic twists, but the delicious margherita pizza. You take several pizzas and hide them under your shirt.", "You hear kids screaming and crying out here, and right next to each other are a huge swimming pool with murky water and a towering foam machine that rains unknown foamy substances.", "In the center of the road is a large cannon-like thing that says 'CANDY' in a scary font on the side. You really hope that it isn't loaded with jolly ranchers or tootsiepops.", "People without kids are crowding around the food tables out here. There are those who are bringing food out to the tables, those who are taking food from the table, and somebody telling people that they can't eat the food"]
 
 interactables = {
-    "Talk to Mirai": "Have you gone out yet? They have cake! Or something.",
+    "Talk to Mirai": "\tMirai: Have you gone out yet? They have cake! Or something. You can go out through Cohen's backyard.",
     "Cohen's Laptop": "Cohen's sleeping with his laptop resting on his chest, which is still playing Death Note. You don't want to wake him.",
     "Open Refrigerator": "There's the seven layer dip that somebody brought. It seems… kind of old… You're worried that one of the Knudsens will notice if you take it.",
-    "Box of... Something?": "Oh, it's the little paper explosives that Leo brought, although... they don't seem too little. Cohen's siblings seem to be eyeballing them.",
-    "Leo & Isaac C.": '\tIsaac: "Do you want to watch Skinamarink?"\n\tLeo: "Nooo! Way too scary!"\n\tIsaac: "Do you want to watch... Ouija?"\n\tLeo: "No. Not scary enough."\n\tIsaac: "Mirai said we should watch Heathers-"\n\tLeo: "NO!!! They`re all CHOPPED!!',
-    "Cohen's Little Brother": "You don't know which one this is, but you hope he's not the one who lended you his room...",
-    "The view.": "It's beautiful. Sleep deprivation set to 0.",
-    "Brody": "I thought you workd at Los Hermanos?",
-    "Trail of hair...": "You follow the trail of hair, only to discover two familiar (and yet disturbingly unfamiliar) faces. Finley and Harrison from your middle school are out here buzzing everybody's heads! They offer you $25 to get a buzz.",
+    "Check Box of.... Something?": "Oh, it's the little paper explosives that Leo brought, although... they don't seem too little. Cohen's siblings seem to be eyeballing them.",
+    "Talk to Leo & Isaac C.": '\tIsaac: "Do you want to watch Skinamarink?"\n\tLeo: "Nooo! Way too scary!"\n\tIsaac: "Do you want to watch... Ouija?"\n\tLeo: "No. Not scary enough."\n\tIsaac: "Mirai said we should watch Heathers-"\n\tLeo: "NO!!! They`re all CHOPPED!!',
+    "Check on Cohen's Little Brother": "You don't know which one this is, but you hope he's not the one who lended you his room...",
+    "Look at the view.": "It's beautiful. Sleep deprivation set to 0.",
+    "Ponder Brody": "I thought you workd at Los Hermanos?",
+    "Follow trail of hair...": "You follow the trail of hair, only to discover two familiar (and yet disturbingly unfamiliar) faces. Finley and Harrison from your middle school are out here shaving everybody's heads! They offer you $25 to get a buzzcut.",
     "Laser Man...": "He ignores you. It's not laser time yet!",
     "Lost Kid": "Some kid who got lost. Apparently his friends left him for garlic twists while he was getting cotton candy."
 }
@@ -76,6 +76,9 @@ events = {
 
 # - - - - - - - - - - - Functions <~
 #   functions are down here because I don't want to type in every single parameter every single time i call them...
+
+# nevermind that doesn't work apparently!!! ugh
+
 def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=ability_stats, opp_stats=enemy_stats):
     """The player's turn for combat."""
     item_choice = 0
@@ -110,7 +113,7 @@ def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=a
                     print("Not an option.")
                 else:
                     break
-
+                item_choice = u_abilities[item_choice]
             u_stats["Health"] += a_stats[item_choice][0]
             u_stats["Intelligence"] += a_stats[item_choice][1]
             u_stats["Stealth"] += a_stats[item_choice][2]
@@ -140,27 +143,142 @@ def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=a
                 a_stats[item_choice][-1] -= 1
                 if a_stats[item_choice][-1] == 0:
                     a_stats[item_choice].pop()
-            return
+            return item_choice
         elif not u_abilities:
             print("\nYou actually don't have any abilities. Lock in!\n")
             continue
         else:
             print("How did you get here?")
             continue
-    return
 
 def enemy_turn(opponent, weapon, u_stats=player_stats, opp_stats=enemy_stats):
+    """The player's turn for combat."""
     print(f"\n{opponent}'s turn!\n{opponent} did {opp_stats[opponent][1]} damage with {weapon}")
     u_stats["Health"] -= opp_stats[opponent][1]
     print(f"Your Health: {u_stats["Health"]}")
-    return
+    return u_stats["Health"]
+
+def travelling(travel=place_travel, list=place_list, location=player_location):
+    """Code for travelling between locations."""
+    print(f"\nCurrent Location: {location}\nYou could go to:")
+    for place in travel[location]:
+        print(f"\t[{place}] {list[place]}")
+    while True:
+        try:
+            choice = int(input("Pick: "))
+        except:
+            print("Not an option.")
+            continue
+        else:
+            if choice not in travel[location] or len(str(choice)) == 0:
+                print("Not an option.")
+                continue
+        return list[choice]
     
 
 print("\nYou  wake up in a cold sweat. There's a faint light in front of you, but otherwise you find that the room you're in is hardly lit. You don't remember what happened.\n'Hey! You're awake!' you spin around to see the comforting face of Mirai. 'The Block Party is all set up now. There should be food out there! You should go get a plate, it's uh... it's edible, I guess.'")
+print("With every turn you take, you feel your energy getting weaker...\n")
 while True:
+    player_stats["Sleep Deprivation"] += 2
     print(descriptions[place_list.index(player_location)])
     print(f"\nWould you like to:\n\t[1] Move\n\t[2] {interact_keys[place_list.index(player_location)]}\n\t[3] Inventory")
-    action = input("Pick: ")
-    player_turn("Leo")
-    enemy_turn("Leo", "his indecision!")
-    break
+    while True:
+        try:
+            action = int(input("Pick: "))
+        except:
+            print("Not an option.")
+        else:
+            break
+    if action == 1:
+        player_location_check = travelling(place_travel, place_list, player_location)
+        if not events["F&H"] and place_list.index(player_location_check) == 7:
+            print("You don't really want to go right now, it's pretty expensive...")
+            input()
+            continue
+        elif player_stats["Stealth"] < 14 and place_list.index(player_location_check) == 6:
+            print("You don't want to risk being seen by somebody and look suspicious. If only you were a little stealthier...")
+            input()
+            continue
+        elif player_location_check == 7 and "F&H":
+            interactables["Talk to Mirai"] = "\tMirai:...That pizza wasn't very filling. Do you think anybdoy at the Block Party knows where to get some REALLY yummy food?"
+        else:
+            player_location = player_location_check
+            print(f"\nYou're now in {player_location}!")
+            continue
+
+    elif action == 2:
+        interaction = interact_keys[place_list.index(player_location)]
+        print(interactables[interact_keys[place_list.index(player_location)]])
+        input()
+
+        if interaction == "Cohen's Laptop" and events["CLB"]:
+            print("You take Cohen's Laptop.")
+            abilities.append("Cohen's Laptop")
+            events["Laptop"] = True
+            interactables["Cohen's Laptop"] = "It's not there anymore... You took it... remember?"
+            continue
+
+        elif interaction == "Open Refrigerator" and not events["7layer"] and not events["Laptop"] and events["CLB"]:
+            print("You take the seven layer dip and share it with Elijah.\n\tElijah joins your team!")
+            abilities.append("Seven Layer Dip")
+            abilities.append("Elijah (limited attack)")
+            events["7layer"] = True
+            continue
+
+        elif interaction == "Check Box of.... Something?" and events["Heathers"]:
+            print("You take a couple of red snappers. They're fun to play with.")
+            abilities.append("Red Snappers")
+            continue
+
+        elif interaction == "Talk to Leo & Isaac C." and not events["Heathers"]:
+            print("You're confronted by Leo!\n\tLeo: Grr... I don't want to watch Heathers!")
+            while enemy_stats["Leo"][0]:
+                player_turn("Leo")
+                if not enemy_stats["Leo"][0]:
+                    break
+                input()
+                lose = enemy_turn("Leo", "his indecision!")
+                input()
+                if not lose:
+                    print("You've failed! Failure!")
+                    break
+                else:
+                    continue
+            if lose:
+                print("Victory! You got Leo to sit down and watch Heathers.\n\tIsaac C. joins your team!")
+                abilities.append("Isaac C. (limited attack)")
+                events["Heathers"] = True
+                interactables["Leo & Isaac C."] = "\tLeo: I'm sorry... We should have watched Skinamarink..."
+                input()
+    
+                continue
+            else:
+                print("Defeat. Better luck next time.")
+                break
+
+        elif interaction == "Check on Cohen's Little Brother" and not events["CLB"]:
+            print("You're confronted by Cohen'ss little brother!\n\tYou have no idea which one this is...")
+            while enemy_stats["Cohen's Little Brother"][0]:
+                snap = player_turn("Cohen's Little Brother", player_stats, abilities, ability_stats, enemy_stats)
+                if snap == "Red Snappers":
+                    print("He seems really excited by the little explosives you gave him.")
+                    break
+                if not enemy_stats["Cohen's Little Brother"][0]:
+                    break
+                input()
+                lose = enemy_turn("Cohen's Little Brother", "his weird bird vocabulary!")
+                input()
+                if not lose:
+                    print("You've failed! Failure!")
+                    break
+                else:
+                    continue
+            if lose:
+                print("Victory! You've defeated Cohen's Little Brother.")
+                events["CLB"] = True
+                interactables["Cohen's Little Brother"] = "You don't know where he's gone."
+                input()
+                continue
+            else:
+                print("Defeat. Better luck next time.")
+                break
