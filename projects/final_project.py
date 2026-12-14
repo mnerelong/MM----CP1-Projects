@@ -140,6 +140,7 @@ def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=a
             return item_choice
         elif not u_abilities:
             print("\nYou actually don't have any abilities. Lock in!\n")
+            input("[enter]")
             continue
         else:
             print("How did you get here?")
@@ -187,11 +188,11 @@ while True:
         player_location_check = travelling(place_travel, place_list, player_location)
         if not events["F&H"] and place_list.index(player_location_check) == 7:
             print("You don't really want to go right now, it's pretty expensive...")
-            input()
+            input("[enter]")
             continue
         elif player_stats["Stealth"] < 14 and place_list.index(player_location_check) == 6:
             print("You don't want to risk being seen by somebody and look suspicious. If only you were a little stealthier...")
-            input()
+            input("[enter]")
             continue
         elif player_location_check == 7 and "F&H":
             interactables["Talk to Mirai"] = "\tMirai:...That pizza wasn't very filling. Do you think anybdoy at the Block Party knows where to get some REALLY yummy food?"
@@ -203,7 +204,7 @@ while True:
     elif action == 2:
         interaction = interact_keys[place_list.index(player_location)]
         print(interactables[interact_keys[place_list.index(player_location)]])
-        input()
+        input("[enter]")
 
         if interaction == "Cohen's Laptop" and events["CLB"]:
             print("You take Cohen's Laptop.")
@@ -233,9 +234,9 @@ while True:
                 player_turn("Leo")
                 if not enemy_stats["Leo"][0] >= 1:
                     break
-                input()
+                input("[enter]")
                 lose = enemy_turn("Leo", "his indecision!")
-                input()
+                input("[enter]")
                 if not lose:
                     print("You've failed! Failure!")
                     break
@@ -246,7 +247,7 @@ while True:
                 abilities.append("Isaac C. (limited attack)")
                 events["Heathers"] = True
                 interactables["Talk to Leo & Isaac C."] = "\tLeo: I'm sorry... We should have watched Skinamarink..."
-                input()
+                input("[enter]")
                 continue
             else:
                 print("Defeat. Better luck next time.")
@@ -261,9 +262,9 @@ while True:
                     break
                 if not enemy_stats["Cohen's Little Brother"][0] >= 1:
                     break
-                input()
+                input("[enter]")
                 lose = enemy_turn("Cohen's Little Brother", "his weird bird vocabulary!")
-                input()
+                input("[enter]")
                 if not lose:
                     print("You've failed! Failure!")
                     break
@@ -274,7 +275,7 @@ while True:
                 events["CLB"] = True
                 interactables["Check on Cohen's Little Brother"] = "You don't know where he's gone."
                 interactables["Cohen's Laptop"] = "It seems like Cohen has gone off somewhere..."
-                input()
+                input("[enter]")
                 continue
             else:
                 print("Defeat. Better luck next time.")
@@ -290,9 +291,9 @@ while True:
                 player_turn("Finley & Harrison")
                 if not enemy_stats["Finley & Harrison"][0] >= 1:
                     break
-                input()
+                input("[enter]")
                 lose = enemy_turn("Finley & Harrison", "their wild hair cutting!")
-                input()
+                input("[enter]")
                 if not lose:
                     print("You've failed! Failure!")
                     break
@@ -304,9 +305,34 @@ while True:
                 interactables["Follow trail of hair..."] = "Knowing where this came from, you don't really want to be anywhere near it."
                 interactables["Talk to Mirai"] = "\tMirai: I'm getting kind of hungry... how about you?"
                 print(f"\tMirai: Yay! Free garlic twists! We should head over to Fat Daddy's sometime, huh? It's just through Cohen's backyard.")
-                input()
+                input("[enter]")
                 continue
             else:
                 print("Defeat. Better luck next time.")
                 break
+
+        elif interaction == "Laser man..." and events["F&H"] and events["TBG"]:
+            print("Are you ready?")
+            input("[enter]")
+            while enemy_stats["Laser Man"][0] >= 1:
+                player_turn("Laser Man")
+                if not enemy_stats["Laser Man"][0] >= 1:
+                    break
+                input("[enter]")
+                lose = enemy_turn("Laser Man", "his laser motorcycle!")
+                input("[enter]")
+                if not lose:
+                    print("You've failed! Failure!")
+                    break
+                else:
+                    continue
+            if lose:
+                print("Victory! You've survived the block party.\n\tThere's a strange ringng in your ears... and you open your eyes just to realize that the whole ordeal was a dream.\n\tThe ringing is your phone. You pick it up.\n\tIt's all of your friends, asking you why you're so late to the sleepover!")
+                print("Congrats!")
+                break
+            else:
+                print("Defeat. Better luck next time.")
+                break
+        elif interaction == "Lost Kid" and events["F&H"] and "Fat Daddy's Margherita Pizza (Heal)":
+            break # >>> YOU'RE HERE <<<
         

@@ -1,2 +1,1 @@
- player_turn("Leo")
-                enemy_turn("Leo", "his indecision!")
+                interactables["Talk to Mirai"] = "\tMirai: I'm getting kind of hungry... how about you?"
