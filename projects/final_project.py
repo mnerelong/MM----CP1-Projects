@@ -56,7 +56,7 @@ interactables = {
     "Talk to Leo & Isaac C.": '\tIsaac: "Do you want to watch Skinamarink?"\n\tLeo: "Nooo! Way too scary!"\n\tIsaac: "Do you want to watch... Ouija?"\n\tLeo: "No. Not scary enough."\n\tIsaac: "Mirai said we should watch Heathers-"\n\tLeo: "NO!!! They`re all CHOPPED!!',
     "Check on Cohen's Little Brother": "You don't know which one this is, but you hope he's not the one who lended you his room...",
     "Look at the view.": "It's beautiful. Health restored and sleep deprivation set to 0.",
-    "Ponder Brody": "I thought you workd at Los Hermanos?",
+    "Ponder Brody": "Didn't he work at Los Hermanos?",
     "Follow trail of hair...": "You follow the trail of hair, only to discover two familiar (and yet disturbingly unfamiliar) faces. Finley and Harrison from your middle school are out here shaving everybody's heads! They offer you $25 to get a buzzcut.",
     "Laser Man...": "He ignores you. It's not laser time yet!",
     "Talk to Lost Kid": "Some kid who got lost. Apparently his friends left him for garlic twists while he was getting cotton candy."
@@ -229,9 +229,9 @@ while True:
 
         elif interaction == "Talk to Leo & Isaac C." and not events["Heathers"]:
             print("You're confronted by Leo!\n\tLeo: Grr... I don't want to watch Heathers!")
-            while enemy_stats["Leo"][0]:
+            while enemy_stats["Leo"][0] >= 1:
                 player_turn("Leo")
-                if not enemy_stats["Leo"][0]:
+                if not enemy_stats["Leo"][0] >= 1:
                     break
                 input()
                 lose = enemy_turn("Leo", "his indecision!")
@@ -254,12 +254,12 @@ while True:
 
         elif interaction == "Check on Cohen's Little Brother" and not events["CLB"]:
             print("You're confronted by Cohen'ss little brother!\n\tYou have no idea which one this is...")
-            while enemy_stats["Cohen's Little Brother"][0]:
+            while enemy_stats["Cohen's Little Brother"][0] >= 1:
                 snap = player_turn("Cohen's Little Brother", player_stats, abilities, ability_stats, enemy_stats)
                 if snap == "Red Snappers":
                     print("He seems really excited by the little explosives you gave him.")
                     break
-                if not enemy_stats["Cohen's Little Brother"][0]:
+                if not enemy_stats["Cohen's Little Brother"][0] >= 1:
                     break
                 input()
                 lose = enemy_turn("Cohen's Little Brother", "his weird bird vocabulary!")
@@ -286,9 +286,9 @@ while True:
 
         elif interaction == "Follow trail of hair..." and not events["F&H"]:
             print("You are confronted by Finley and Harrison!\n\tYou don't even recognize Harrison... or Finley, for that matter (he's missing a lot of hair).")
-            while enemy_stats["Finley & Harrison"][0]:
+            while enemy_stats["Finley & Harrison"][0] >= 1:
                 player_turn("Finley & Harrison")
-                if not enemy_stats["Finley & Harrison"][0]:
+                if not enemy_stats["Finley & Harrison"][0] >= 1:
                     break
                 input()
                 lose = enemy_turn("Finley & Harrison", "their wild hair cutting!")
@@ -302,9 +302,11 @@ while True:
                 print("Victory! You've shooed away your old pals.\n\tThey dropped a bunch of coupons for garlic twists at Fat Daddy's!")
                 events["F&H"] = True
                 interactables["Follow trail of hair..."] = "Knowing where this came from, you don't really want to be anywhere near it."
+                interactables["Talk to Mirai"] = "\tMirai: I'm getting kind of hungry... how about you?"
                 print(f"\tMirai: Yay! Free garlic twists! We should head over to Fat Daddy's sometime, huh? It's just through Cohen's backyard.")
                 input()
                 continue
             else:
                 print("Defeat. Better luck next time.")
                 break
+        
