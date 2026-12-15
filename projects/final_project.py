@@ -13,10 +13,10 @@ player_stats = {
 
 abilities = []
 ability_stats = {
-    "Fat Daddy's Margherita Pizza (Heal)": [20, 0, 0, 0, 0, 8],
-    "Cohen's Laptop": [0, 3, 0, 0, 0, -1, 1],
-    "Red Snappers": [0, 0, 0, 0, -1, 0, 1],
-    "Seven Layer Dip": [5, 0, 4, 0, 0, 0, 1],
+    "Fat Daddy's Margherita Pizza (Heal)": [20, 0, 0, 0, 0, 0, 8],
+    "Cohen's Laptop": [0, 3, 0, 0, 0, -1, 2],
+    "Red Snappers": [0, 0, 0, 0, -1, 0, 2],
+    "Seven Layer Dip": [5, 0, 4, 0, 0, 0, 2],
     "Mirai (limited attack)": [0, 0, 0, 0, -19, -2, 3],
     "Leo (limited attack)": [5, 0, 0, -10, -5, 0, 3],
     "Isaac C. (limited attack)": [0, 0, 0, -10, -13, 0, 3],
@@ -136,7 +136,7 @@ def player_turn(opponent, u_stats=player_stats, u_abilities=abilities, a_stats=a
             else:
                 a_stats[item_choice][-1] -= 1
                 if a_stats[item_choice][-1] == 0:
-                    a_stats[item_choice].pop()
+                    u_abilities.remove(item_choice)
             return item_choice
         elif not u_abilities:
             print("\nYou actually don't have any abilities. Lock in!\n")
@@ -194,8 +194,17 @@ while True:
             print("You don't want to risk being seen by somebody and look suspicious. If only you were a little stealthier...")
             input("[enter]")
             continue
-        elif player_location_check == 7 and "F&H":
+        elif place_list.index(player_location_check) == 7 and events["F&H"]:
+
+            if "Fat Daddy's Margherita Pizza (Heal)" not in abilities:
+                abilities.append("Fat Daddy's Margherita Pizza (Heal)")
+            else:
+                ability_stats["Fat Daddy's Margherita Pizza (Heal)"][-1] = 8
+
             interactables["Talk to Mirai"] = "\tMirai:...That pizza wasn't very filling. Do you think anybdoy at the Block Party knows where to get some REALLY yummy food?"
+            player_location = player_location_check
+            print(f"\nYou're now in {player_location}!")
+            continue
         else:
             player_location = player_location_check
             print(f"\nYou're now in {player_location}!")
@@ -231,8 +240,14 @@ while True:
         elif interaction == "Talk to Leo & Isaac C." and not events["Heathers"]:
             print("You're confronted by Leo!\n\tLeo: Grr... I don't want to watch Heathers!")
             while enemy_stats["Leo"][0] >= 1:
+                if not player_stats["Health"] >= 1:
+                    lose = False
+                    break
                 player_turn("Leo")
                 if not enemy_stats["Leo"][0] >= 1:
+                    break
+                elif player_stats["Health"] < 1:
+                    lose = False
                     break
                 input("[enter]")
                 lose = enemy_turn("Leo", "his indecision!")
@@ -256,11 +271,17 @@ while True:
         elif interaction == "Check on Cohen's Little Brother" and not events["CLB"]:
             print("You're confronted by Cohen'ss little brother!\n\tYou have no idea which one this is...")
             while enemy_stats["Cohen's Little Brother"][0] >= 1:
+                if not player_stats["Health"] >= 1:
+                    lose = False
+                    break
                 snap = player_turn("Cohen's Little Brother", player_stats, abilities, ability_stats, enemy_stats)
                 if snap == "Red Snappers":
                     print("He seems really excited by the little explosives you gave him.")
                     break
                 if not enemy_stats["Cohen's Little Brother"][0] >= 1:
+                    break
+                elif not player_stats["Health"] >= 1:
+                    lose = False
                     break
                 input("[enter]")
                 lose = enemy_turn("Cohen's Little Brother", "his weird bird vocabulary!")
@@ -288,8 +309,14 @@ while True:
         elif interaction == "Follow trail of hair..." and not events["F&H"]:
             print("You are confronted by Finley and Harrison!\n\tYou don't even recognize Harrison... or Finley, for that matter (he's missing a lot of hair).")
             while enemy_stats["Finley & Harrison"][0] >= 1:
+                if not player_stats["Health"] >= 1:
+                    lose = False
+                    break
                 player_turn("Finley & Harrison")
                 if not enemy_stats["Finley & Harrison"][0] >= 1:
+                    break
+                elif not player_stats["Health"] >= 1:
+                    lose = False
                     break
                 input("[enter]")
                 lose = enemy_turn("Finley & Harrison", "their wild hair cutting!")
@@ -311,12 +338,18 @@ while True:
                 print("Defeat. Better luck next time.")
                 break
 
-        elif interaction == "Laser man..." and events["F&H"] and events["TBG"]:
+        elif interaction == "Laser Man..." and events["TBG"] is True and events["F&H"] is True:
             print("Are you ready?")
             input("[enter]")
             while enemy_stats["Laser Man"][0] >= 1:
+                if not player_stats["Health"] >= 1:
+                    lose = False
+                    break
                 player_turn("Laser Man")
                 if not enemy_stats["Laser Man"][0] >= 1:
+                    break
+                elif not player_stats["Health"] >= 1:
+                    lose = False
                     break
                 input("[enter]")
                 lose = enemy_turn("Laser Man", "his laser motorcycle!")
@@ -333,6 +366,103 @@ while True:
             else:
                 print("Defeat. Better luck next time.")
                 break
-        elif interaction == "Lost Kid" and events["F&H"] and "Fat Daddy's Margherita Pizza (Heal)":
-            break # >>> YOU'RE HERE <<<
-        
+        elif interaction == "Talk to Lost Kid" and events["F&H"] and not events["TBG"]:
+            print("You are confronted by The Bad Group (the Provo Friends)!\n\tLeo's vague posting about their crimes, so you don't entirely get why they're so bad.\n\tEverybody is confused.")
+            input("[enter]")
+            while enemy_stats["The Bad Group"][0] >= 1:
+                if not player_stats["Health"] >= 1:
+                    lose = False
+                    break
+                player_turn("The Bad Group")
+                if not enemy_stats["The Bad Group"][0] >= 1:
+                    break
+                elif not player_stats["Health"] >= 1:
+                    lose = False
+                    break
+                input("[enter]")
+                lose = enemy_turn("The Bad Group", "their unfamiliar inside jokes!")
+                input("[enter]")
+                if not lose:
+                    print("You've failed! Failure!")
+                    break
+                else:
+                    continue
+            if lose:
+                print("Victory! You've fended off against the Provo Friends!\n\tLeo joins your team!")
+                abilities.append("Leo (limited attack)")
+                events["TBG"] = True
+                input("[enter]")
+            else:
+                print("Defeat. Better luck next time.")
+                break
+
+        elif interaction == "Talk to Mirai" and events["7layer"]:
+            print("You are confronted by Mirai!\n\tShe can't believe that you ate the seven layer dip without her...")
+            input("[enter]")
+            while enemy_stats["Mirai"][0] >= 1:
+                if not player_stats["Health"] >= 1:
+                    lose = False
+                    break
+                player_turn("Mirai")
+                if not enemy_stats["Mirai"][0] >= 1:
+                    break
+                elif not player_stats["Health"] >= 1:
+                    lose = False
+                    break
+                input("[enter]")
+                lose = enemy_turn("Mirai", "her masterful taekwondo skills!")
+                input("[enter]")
+                if not lose:
+                    print("You've failed! Failure!")
+                    break
+                else:
+                    continue
+            if lose:
+                print("Victory! You've successfully apologized to Mirai for not sharing the dip!\n\tMirai joins your team!")
+                abilities.append("Mirai (limited attack)")
+                events["Hsiao"] = True
+                input("[enter]")
+            else:
+                print("Defeat. Better luck next time.")
+                break
+
+    elif action == 3:
+        if abilities:
+            print("You currently have:")
+            for ability in abilities:
+                print(f"\t[{abilities.index(ability)}] {ability}")
+            print("What would you like to use? (Leave blank or fill with something invalid to skip.)")
+            while True:
+                try:
+                    use = int(input("Here:"))
+                except:
+                    break
+                else:
+
+                    if use > len(abilities):
+                        break
+                    use = abilities[use]
+                    player_stats["Health"] += ability_stats[use][0]
+                    player_stats["Intelligence"] += ability_stats[use][1]
+                    player_stats["Stealth"] += ability_stats[use][2]
+                    player_stats["Sleep Deprivation"] += ability_stats[use][3]
+
+                    for stat in ability_stats[use]:
+                        if stat and ability_stats[use].index(stat) <= 3:
+                            print(f"Something feels different about your {list(player_stats.keys())[ability_stats[use].index(stat)]}")
+                        else:
+                            continue
+
+                    if ability_stats[use][-1] == 0:
+                        break
+                    else:
+                        ability_stats[use][-1] -= 1
+                        if ability_stats[use][-1] == 0:
+                            abilities.remove(use)
+                break
+
+        else:
+            print("It's empty.")
+            input("[enter]")
+    if events["TBG"] and events["F&H"]:
+        interactables["Laser Man..."] = "You hear a motorcycle revving up."

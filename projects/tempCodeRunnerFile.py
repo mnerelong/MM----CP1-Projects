@@ -1,1 +1,1 @@
-                interactables["Talk to Mirai"] = "\tMirai: I'm getting kind of hungry... how about you?"
+        elif interaction == "Laser man..." and events["F&H"] and events["TBG"]:
